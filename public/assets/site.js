@@ -23,14 +23,17 @@
       fd.forEach(function(v,k){if(k!=='company_website'&&v)data[k.replace(/_/g,' ')]=v});
       if(fd.get('email'))data._replyto=fd.get('email');
       var b=form.querySelector('button[type=submit]');b.disabled=true;var t=b.textContent;b.textContent='Sending...';
-      fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
+      var ctl=window.AbortController?new AbortController():null;var tm=setTimeout(function(){ctl&&ctl.abort()},15000);
+      var fallback=function(){Object.keys(data).forEach(function(k){if(k.charAt(0)==='_'||k==='Lead type'||k==='Page'){var i=document.createElement('input');i.type='hidden';i.name=k;i.value=data[k];form.appendChild(i)}});var n=document.createElement('input');n.type='hidden';n.name='_next';n.value=location.origin+location.pathname+'?sent=1';form.appendChild(n);HTMLFormElement.prototype.submit.call(form)};
+      fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data),signal:ctl?ctl.signal:undefined})
         .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)==='false')throw new Error(j.message||'failed');return j})})
-        .then(function(){form.classList.add('done');status.classList.add('ok');status.textContent=type==='deal_alert'?'You are on the list. Watch your inbox for off-market deals.':'Thank you. We received your request and will reach out soon, usually within one business day.';try{window.gtag&&gtag('event','generate_lead',{lead_type:type})}catch(_){}})
-        .catch(function(){status.classList.add('err');status.innerHTML='Something went wrong sending your request. Please call or text <a href="tel:+19374794016">(937) 479-4016</a> or email <a href="mailto:charisholdingsllc@gmail.com">charisholdingsllc@gmail.com</a>.'})
+        .then(function(){clearTimeout(tm);form.classList.add('done');status.classList.add('ok');status.textContent=type==='deal_alert'?'You are on the list. Watch your inbox for off-market deals.':'Thank you. We received your request and will reach out soon, usually within one business day.';try{window.gtag&&gtag('event','generate_lead',{lead_type:type})}catch(_){}})
+        .catch(function(){clearTimeout(tm);if(!form._fb){form._fb=1;status.textContent='Sending...';fallback();return}status.classList.add('err');status.innerHTML='Something went wrong sending your request. Please call or text <a href="tel:+19374794016">(937) 479-4016</a> or email <a href="mailto:charisholdingsllc@gmail.com">charisholdingsllc@gmail.com</a>.'})
         .finally(function(){b.disabled=false;b.textContent=t});
     });
   });
 
+  if(/[?&]sent=1/.test(location.search)){var f0=document.querySelector('[data-lead-form] .form-status');if(f0){f0.classList.add('ok');f0.textContent='Thank you. We received your request and will reach out soon, usually within one business day.';f0.scrollIntoView({block:'center'})}}
   var filters=document.querySelectorAll('[data-filter]');
   filters.forEach(function(f){f.addEventListener('click',function(){var c=f.getAttribute('data-filter');filters.forEach(function(x){x.classList.toggle('on',x===f)});document.querySelectorAll('[data-cat]').forEach(function(it){it.hidden=!(c==='All'||it.getAttribute('data-cat')===c)})})});
   var lb=document.querySelector('[data-lightbox]');
