@@ -24,11 +24,11 @@
       if(fd.get('email'))data._replyto=fd.get('email');
       var b=form.querySelector('button[type=submit]');b.disabled=true;var t=b.textContent;b.textContent='Sending...';
       var ctl=window.AbortController?new AbortController():null;var tm=setTimeout(function(){ctl&&ctl.abort()},15000);
-      var fallback=function(){Object.keys(data).forEach(function(k){if(k.charAt(0)==='_'||k==='Lead type'||k==='Page'){var i=document.createElement('input');i.type='hidden';i.name=k;i.value=data[k];form.appendChild(i)}});var n=document.createElement('input');n.type='hidden';n.name='_next';n.value=location.origin+location.pathname+'?sent=1';form.appendChild(n);HTMLFormElement.prototype.submit.call(form)};
+      var fallback=function(){var body=Object.keys(data).filter(function(k){return k.charAt(0)!=='_'}).map(function(k){return k+': '+data[k]}).join('\n');var href='mailto:charisholdingsllc@gmail.com?subject='+encodeURIComponent(data._subject)+'&body='+encodeURIComponent(body);status.classList.add('err');status.innerHTML='Our form service did not respond. <a class="btn btn-primary" style="margin:.5rem 0;display:inline-flex" href="'+href+'">Send this request by email</a><br>Or call or text <a href="tel:+19374794016">(937) 479-4016</a>.';location.href=href};
       fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data),signal:ctl?ctl.signal:undefined})
         .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)==='false')throw new Error(j.message||'failed');return j})})
         .then(function(){clearTimeout(tm);form.classList.add('done');status.classList.add('ok');status.textContent=type==='deal_alert'?'You are on the list. Watch your inbox for off-market deals.':'Thank you. We received your request and will reach out soon, usually within one business day.';try{window.gtag&&gtag('event','generate_lead',{lead_type:type})}catch(_){}})
-        .catch(function(){clearTimeout(tm);if(!form._fb){form._fb=1;status.textContent='Sending...';fallback();return}status.classList.add('err');status.innerHTML='Something went wrong sending your request. Please call or text <a href="tel:+19374794016">(937) 479-4016</a> or email <a href="mailto:charisholdingsllc@gmail.com">charisholdingsllc@gmail.com</a>.'})
+        .catch(function(){clearTimeout(tm);if(!form._fb){form._fb=1;fallback();return}status.classList.add('err');status.innerHTML='Something went wrong sending your request. Please call or text <a href="tel:+19374794016">(937) 479-4016</a> or email <a href="mailto:charisholdingsllc@gmail.com">charisholdingsllc@gmail.com</a>.'})
         .finally(function(){b.disabled=false;b.textContent=t});
     });
   });

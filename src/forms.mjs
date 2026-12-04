@@ -13,7 +13,7 @@ const consent = `<label class="check full"><input type="checkbox" name="consent"
 const hp = '<label class="hp" aria-hidden="true">Leave blank<input name="company_website" tabindex="-1" autocomplete="off"></label>';
 
 function wrap(type, title, sub, fields, button) {
-  return `<form class="lead-form" data-lead-form="${type}" method="POST" action="https://formsubmit.co/charisholdingsllc@gmail.com" novalidate>
+  return `<form class="lead-form" data-lead-form="${type}" method="POST" action="mailto:charisholdingsllc@gmail.com" enctype="text/plain" novalidate>
   <div class="form-head"><h3>${title}</h3>${sub ? `<p>${sub}</p>` : ""}</div>
   <div class="form-grid">${fields}${hp}</div>
   <button class="btn btn-block" type="submit">${button}</button>
@@ -81,7 +81,7 @@ export const contactForm = () =>
     "Send message"
   );
 
-export const alertForm = () => `<form class="lead-form inline-form" data-lead-form="deal_alert" method="POST" action="https://formsubmit.co/charisholdingsllc@gmail.com" novalidate>
+export const alertForm = () => `<form class="lead-form inline-form" data-lead-form="deal_alert" method="POST" action="mailto:charisholdingsllc@gmail.com" enctype="text/plain" novalidate>
   <div class="form-grid">
     <label>Name<input name="name" required maxlength="120"></label>
     <label>Email<input name="email" type="email" required maxlength="160"></label>
