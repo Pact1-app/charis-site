@@ -41,7 +41,7 @@ export const POSTS = [
 <h2>Booking direct vs. through a platform</h2>
 <p>Platforms are a good way to discover listings, but booking directly with a local owner usually means lower total cost (no service fees), faster answers, and flexibility on extensions when a contract gets renewed. You also get a direct line to the people who actually maintain the home.</p>
 <h2>How to book with Charis</h2>
-<p>Tell us your move-in date, how long you need, and where you will be working. We will match you with a furnished home and send photos, the monthly price, and lease terms. <a href="/midterm-rentals.html#availability">Check availability here</a>, or call us at (937) 479-4016.</p>`,
+<p>Tell us your move-in date, how long you need, and where you will be working. We will match you with a furnished home and send photos, the monthly price, and lease terms. <a href="/midterm-rentals.html#availability">Check availability here</a>, or send us a message.</p>`,
   },
   {
     slug: "sell-house-as-is-dayton-ohio",

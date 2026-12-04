@@ -110,7 +110,7 @@ const homeBody = `
     ${alertForm()}
   </div>
 </section>
-${ctaBand("Ready to talk?", "Call or text " + SITE.phone + ", or send a request any time. We read every submission.", "Contact Charis", "/contact.html")}
+${ctaBand("Ready to talk?", "Send a request any time. We read every submission.", "Contact Charis", "/contact.html")}
 `;
 write("/", layout({ path: "/", title: "Charis Property Solutions | Dayton Midterm Rentals, Cash Home Buyers & Multifamily", description: "Charis Property Solutions buys houses for cash, offers furnished 30+ day midterm rentals, and invests in multifamily across Dayton, Montgomery and Greene Counties, Ohio.", body: homeBody, active: "/" }), { priority: "1.0" });
 
@@ -129,7 +129,7 @@ const mtrFaq = faq([
   ["Can I extend my stay?", "Usually. If your contract is extended, let us know as early as possible and we will hold the home when we can."],
 ]);
 const mtrBody = `
-${hero({ kicker: "Furnished midterm rentals", h1: "Furnished 30+ day homes in the Dayton area", lede: "Move-in-ready homes for travel nurses, military and defense professionals, relocating families, and insurance housing. Utilities, Wi-Fi, and a real workspace included.", image: "mtr-living", alt: "Furnished living room in a Charis midterm rental", ctas: [["Check availability", "#availability"], ["Call " + SITE.phone, "tel:" + SITE.phoneHref, "btn btn-ghost"]] })}
+${hero({ kicker: "Furnished midterm rentals", h1: "Furnished 30+ day homes in the Dayton area", lede: "Move-in-ready homes for travel nurses, military and defense professionals, relocating families, and insurance housing. Utilities, Wi-Fi, and a real workspace included.", image: "mtr-living", alt: "Furnished living room in a Charis midterm rental", ctas: [["Check availability", "#availability"]] })}
 <section class="section">
   <div class="wrap">
     <div class="section-head"><p class="kicker">Built for working professionals</p><h2>Everything you need, nothing to buy</h2></div>
@@ -180,7 +180,7 @@ const sellFaq = faq([
   ["What areas do you buy in?", "Dayton and all of Montgomery and Greene Counties, including Kettering, Centerville, Beavercreek, Fairborn, Xenia, Huber Heights, Miamisburg, and Trotwood."],
 ]);
 const sellBody = `
-${hero({ kicker: "We buy houses in Dayton", h1: "Sell your house as-is, on your timeline", lede: "A fair cash offer for houses in any condition across Montgomery and Greene Counties. No repairs, no commissions, no showings.", image: "porch", alt: "Craftsman porch of a Dayton-area home", ctas: [["Get my cash offer", "#offer"], ["Call " + SITE.phone, "tel:" + SITE.phoneHref, "btn btn-ghost"]] })}
+${hero({ kicker: "We buy houses in Dayton", h1: "Sell your house as-is, on your timeline", lede: "A fair cash offer for houses in any condition across Montgomery and Greene Counties. No repairs, no commissions, no showings.", image: "porch", alt: "Craftsman porch of a Dayton-area home", ctas: [["Get my cash offer", "#offer"]] })}
 <section class="section">
   <div class="wrap split split-form">
     <div>
@@ -201,7 +201,7 @@ ${hero({ kicker: "We buy houses in Dayton", h1: "Sell your house as-is, on your 
   <div class="wrap">
     <div class="section-head"><p class="kicker">How it works</p><h2>Four steps to a sold house</h2></div>
     <ol class="steps">
-      <li><span class="step-n">01</span><h3>Request an offer</h3><p>Share the address and a few details online or by phone.</p></li>
+      <li><span class="step-n">01</span><h3>Request an offer</h3><p>Share the address and a few details online.</p></li>
       <li><span class="step-n">02</span><h3>Walkthrough</h3><p>A short visit, or photos and a video call if you are out of town.</p></li>
       <li><span class="step-n">03</span><h3>Written offer</h3><p>A clear number with the repair estimate behind it.</p></li>
       <li><span class="step-n">04</span><h3>Closing</h3><p>A licensed local title company closes and pays you.</p></li>
@@ -333,7 +333,7 @@ for (const p of POSTS) {
   <figure class="wrap article-hero">${img(p.image, p.alt, { eager: true, sizes: "(max-width: 1100px) 100vw, 1100px" })}</figure>
   <div class="wrap article-grid">
     <div class="prose">${p.body}</div>
-    <aside class="article-side"><div class="side-card"><h2>${cta[0]}</h2><p>Talk with a local team. Call or text <a href="tel:${SITE.phoneHref}">${SITE.phone}</a>.</p><a class="btn btn-block" href="${cta[2]}">${cta[1]}</a></div></aside>
+    <aside class="article-side"><div class="side-card"><h2>${cta[0]}</h2><p>Talk with a local team. Send us a message and we will reply soon.</p><a class="btn btn-block" href="${cta[2]}">${cta[1]}</a></div></aside>
   </div>
 </article>
 <section class="section section-alt"><div class="wrap"><div class="section-head"><h2>Keep reading</h2></div><div class="post-grid">${related.map(postCard).join("")}</div></div></section>`;
@@ -368,7 +368,7 @@ ${hero({ kicker: "About Charis", h1: "Grace in every home", lede: "Charis comes 
 </section>
 <section class="section">
   <div class="wrap team">
-    <div class="team-card"><img src="/brand/logo-stack.png" alt="Charis Property Solutions logo" width="500" height="708" loading="lazy"><div><h3>Sheri Wilson</h3><p class="meta">Property Manager</p><p>Sheri oversees guest stays, resident relationships, and day-to-day operations for Charis homes.</p><p><a href="tel:${SITE.phoneHref}">${SITE.phone}</a> &middot; <a href="mailto:${SITE.email}">Email</a></p></div></div>
+    <div class="team-card"><img src="/brand/logo-stack.png" alt="Charis Property Solutions logo" width="500" height="708" loading="lazy"><div><h3>Sheri Wilson</h3><p class="meta">Property Manager</p><p>Sheri oversees guest stays, resident relationships, and day-to-day operations for Charis homes.</p><p><a href="mailto:${SITE.email}">Email</a></p></div></div>
   </div>
 </section>
 ${ctaBand("Let's talk about your property", "Selling, renting, or investing, we would be glad to help.", "Contact us", "/contact.html")}`;
@@ -380,7 +380,6 @@ const contactBody = `
 <section class="section pt0">
   <div class="wrap split split-form">
     <div class="contact-list">
-      <a class="contact-item" href="tel:${SITE.phoneHref}">${ICON.phone}<span><strong>Call or text</strong>${SITE.phone}</span></a>
       <a class="contact-item" href="mailto:${SITE.email}">${ICON.mail}<span><strong>Email</strong>${SITE.email}</span></a>
       <div class="contact-item">${ICON.pin}<span><strong>Office</strong>${SITE.street}, ${SITE.city}, ${SITE.region} ${SITE.zip}</span></div>
       <iframe class="map" title="Map to Charis office" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(`${SITE.street}, ${SITE.city}, ${SITE.region} ${SITE.zip}`)}&output=embed"></iframe>
@@ -388,7 +387,7 @@ const contactBody = `
     <div>${contactForm()}</div>
   </div>
 </section>`;
-write("/contact.html", layout({ path: "/contact.html", title: "Contact Charis Property Solutions | Centerville & Dayton, OH", description: "Contact Charis Property Solutions in Centerville, Ohio. Call (937) 479-4016 about selling a house, furnished midterm rentals, or investing in Dayton real estate.", body: contactBody, active: "/contact.html", ld: [crumbs([["Home", "/"], ["Contact", "/contact.html"]])] }));
+write("/contact.html", layout({ path: "/contact.html", title: "Contact Charis Property Solutions | Centerville & Dayton, OH", description: "Contact Charis Property Solutions in Centerville, Ohio. Send a message about selling a house, furnished midterm rentals, or investing in Dayton real estate.", body: contactBody, active: "/contact.html", ld: [crumbs([["Home", "/"], ["Contact", "/contact.html"]])] }));
 
 /* ---------------- Privacy, thanks, 404 ---------------- */
 write("/privacy.html", layout({ path: "/privacy.html", title: "Privacy Policy | Charis Property Solutions", description: "How Charis Property Solutions collects and uses information submitted through this website.", body: `<section class="page-head"><div class="wrap narrow"><h1>Privacy policy</h1><p class="meta">Last updated ${fmt("2026-12-04")}</p></div></section><section class="section pt0"><div class="wrap narrow prose">
@@ -396,7 +395,7 @@ write("/privacy.html", layout({ path: "/privacy.html", title: "Privacy Policy | 
 <h2>Information we collect</h2><p>When you submit a form, we collect the details you provide, such as your name, phone number, email, property address, and message. We do not sell your personal information.</p>
 <h2>How we use it</h2><p>We use your information to respond to your request, prepare offers, match you with housing, and send updates you asked for. If you agreed to be contacted, we may call, text, or email you. You can opt out at any time by replying STOP to texts or asking us by email.</p>
 <h2>Service providers</h2><p>Form submissions are delivered to our business email through a third-party form delivery service. Our site is hosted by a third-party provider that may log basic technical data such as IP address and browser type.</p>
-<h2>Contact</h2><p>Questions about privacy: <a href="mailto:${SITE.email}">${SITE.email}</a> or ${SITE.phone}.</p></div></section>` }), { priority: "0.2" });
+<h2>Contact</h2><p>Questions about privacy: <a href="mailto:${SITE.email}">${SITE.email}</a>.</p></div></section>` }), { priority: "0.2" });
 write("/404.html", layout({ path: "/404.html", noindex: true, title: "Page not found | Charis", description: "Page not found.", body: `<section class="page-head"><div class="wrap narrow center"><h1>We couldn't find that page</h1><p class="lede-dark">Try one of these instead.</p><div class="cta-row center-row"><a class="btn" href="/">Home</a><a class="btn btn-outline" href="/sell-your-house.html">Sell your house</a><a class="btn btn-outline" href="/midterm-rentals.html">Furnished rentals</a></div></div></section>` }), { sitemap: false });
 
 /* ---------------- SEO files ---------------- */

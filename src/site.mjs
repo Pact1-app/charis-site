@@ -40,7 +40,6 @@ export const ORG_LD = {
   url: SITE.url + "/",
   logo: SITE.url + "/brand/logo-stack.png",
   image: SITE.url + "/img/hero-home.webp",
-  telephone: "+1-937-479-4016",
   email: SITE.email,
   address: { "@type": "PostalAddress", streetAddress: SITE.street, addressLocality: SITE.city, addressRegion: SITE.region, postalCode: SITE.zip, addressCountry: "US" },
   areaServed: [...SITE.areas.map((c) => ({ "@type": "City", name: c + ", OH" })), ...SITE.counties.map((c) => ({ "@type": "AdministrativeArea", name: c + ", Ohio" }))],
@@ -89,7 +88,7 @@ ${lds}
 <a class="skip" href="#main">Skip to content</a>
 <div class="topbar"><div class="wrap topbar-in">
   <span>Serving Montgomery &amp; Greene Counties, Ohio</span>
-  <span class="topbar-links"><a href="tel:${SITE.phoneHref}">${ICON.phone}${SITE.phone}</a><a href="mailto:${SITE.email}">${ICON.mail}<span class="hide-sm">${SITE.email}</span></a></span>
+  <span class="topbar-links"><a href="mailto:${SITE.email}">${ICON.mail}<span class="hide-sm">${SITE.email}</span></a></span>
 </div></div>
 <header class="header" data-header>
   <div class="wrap header-in">
@@ -124,7 +123,6 @@ ${body}
     <div>
       <h2 class="footer-h">Office</h2>
       <p class="footer-contact">${ICON.pin}<span>${SITE.street}<br>${SITE.city}, ${SITE.region} ${SITE.zip}</span></p>
-      <p class="footer-contact">${ICON.phone}<a href="tel:${SITE.phoneHref}">${SITE.phone}</a></p>
       <p class="footer-contact">${ICON.mail}<a href="mailto:${SITE.email}">${SITE.email}</a></p>
     </div>
   </div>
@@ -134,7 +132,7 @@ ${body}
     <p><img class="eho" src="/assets/eho.svg" alt="" width="20" height="20"> We support the Fair Housing Act and do business without regard to race, color, religion, sex, disability, familial status, or national origin. <a href="/privacy.html">Privacy</a></p>
   </div>
 </footer>
-<a class="mobile-cta" href="tel:${SITE.phoneHref}">${ICON.phone} Call ${SITE.phone}</a>
+<a class="mobile-cta" href="/contact.html">${ICON.mail} Send us a message</a>
 <script src="/assets/site.js" defer></script>
 </body>
 </html>`;

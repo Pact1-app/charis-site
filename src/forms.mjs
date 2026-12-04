@@ -18,7 +18,6 @@ function wrap(type, title, sub, fields, button) {
   <div class="form-grid">${fields}${hp}</div>
   <button class="btn btn-block" type="submit">${button}</button>
   <p class="form-status" role="status" aria-live="polite"></p>
-  <p class="form-fine">Prefer to talk? Call or text <a href="tel:${SITE.phoneHref}">${SITE.phone}</a>.</p>
 </form>`;
 }
 
