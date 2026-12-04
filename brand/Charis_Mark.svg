@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 660" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <!-- back house -->
+  <path d="M30 610 V250 L188 15 L420 252 V600"/>
+  <!-- front house -->
+  <path d="M72 635 V52 L305 282 V372"/>
+  <!-- ground line -->
+  <path d="M72 635 Q240 633 392 628"/>
+  <!-- door -->
+  <path d="M165 635 V512 H253 V635"/>
+  <!-- big poppy -->
+  <path d="M338 396 C298 402 254 372 268 344 C282 320 318 328 334 350"/>
+  <path d="M330 352 C324 320 346 298 376 311 C402 323 396 356 381 376"/>
+  <path d="M379 360 C411 344 442 366 426 396 C411 421 371 412 352 399"/>
+  <path d="M335 350 C330 386 350 402 366 399 C382 396 386 375 380 360"/>
+  <path d="M302 398 C286 423 300 447 326 442 C346 437 346 412 340 398"/>
+  <path d="M357 402 C371 470 381 560 380 630"/>
+  <!-- small poppy -->
+  <path d="M428 462 C402 447 406 410 431 412 C446 414 451 430 446 445"/>
+  <path d="M446 425 C456 400 486 405 488 430 C490 456 466 471 449 466"/>
+  <path d="M431 441 C433 461 456 469 466 456"/>
+  <path d="M442 469 C421 511 411 571 413 612"/>
+  <path d="M414 522 C441 507 452 482 441 471"/>
+  <g fill="currentColor" stroke="none">
+    <circle cx="352" cy="379" r="5"/><circle cx="361" cy="384" r="5"/><circle cx="369" cy="377" r="4.5"/><circle cx="358" cy="372" r="3.5"/>
+    <circle cx="447" cy="451" r="4"/><circle cx="455" cy="454" r="4"/><circle cx="452" cy="446" r="3"/>
+  </g>
+</svg>
