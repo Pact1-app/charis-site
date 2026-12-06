@@ -1,0 +1,59 @@
+{
+  "note": "Project photos shown are representative of our finish standards. Ask us for addresses and before-and-after photos of specific completed projects.",
+  "items": [
+    {
+      "image": "/img/kitchen.webp",
+      "title": "Kitchen renovation",
+      "caption": "Shaker cabinets, quartz tops, and durable LVP flooring",
+      "category": "Renovation"
+    },
+    {
+      "image": "/img/bath.webp",
+      "title": "Full bath remodel",
+      "caption": "Tile surround, matte black fixtures, and a new vanity",
+      "category": "Renovation"
+    },
+    {
+      "image": "/img/exterior-flip.webp",
+      "title": "Exterior refresh",
+      "caption": "New siding, roof, door, and landscaping",
+      "category": "Renovation"
+    },
+    {
+      "image": "/img/mtr-living.webp",
+      "title": "Furnished living room",
+      "caption": "Designed for 30+ day guests",
+      "category": "Midterm Rental"
+    },
+    {
+      "image": "/img/mtr-bedroom.webp",
+      "title": "Guest bedroom and workspace",
+      "caption": "Blackout curtains and a real desk",
+      "category": "Midterm Rental"
+    },
+    {
+      "image": "/img/multifamily.webp",
+      "title": "Small multifamily",
+      "caption": "Brick fourplex with updated windows and entries",
+      "category": "Multifamily"
+    },
+    {
+      "image": "/img/renovation.webp",
+      "title": "Rough-in stage",
+      "caption": "Framing and drywall, managed in-house",
+      "category": "Renovation"
+    },
+    {
+      "image": "/img/porch.webp",
+      "title": "Porch restoration",
+      "caption": "Paint, door, and curb appeal",
+      "category": "Renovation"
+    },
+    {
+      "image": "/img/hero-home.webp",
+      "title": "Brick foursquare",
+      "caption": "Restored porch, trim, and front door",
+      "category": "Renovation"
+    }
+  ]
+}

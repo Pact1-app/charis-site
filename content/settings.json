@@ -1,0 +1,31 @@
+{
+  "name": "Charis Property Solutions",
+  "legal": "Charis Property Solutions LLC",
+  "email": "charisholdingsllc@gmail.com",
+  "phone": "",
+  "street": "7077 Corporate Way",
+  "city": "Centerville",
+  "region": "OH",
+  "zip": "45459",
+  "topbar": "Serving Montgomery & Greene Counties, Ohio",
+  "footer_note": "Furnished midterm rentals, direct home buying, renovation, and long-term multifamily ownership across the Dayton region.",
+  "areas": [
+    "Dayton",
+    "Centerville",
+    "Kettering",
+    "Beavercreek",
+    "Fairborn",
+    "Xenia",
+    "Huber Heights",
+    "Miamisburg",
+    "Oakwood",
+    "Riverside",
+    "Trotwood",
+    "Bellbrook"
+  ],
+  "counties": [
+    "Montgomery County",
+    "Greene County"
+  ],
+  "form_email": "charisholdingsllc@gmail.com"
+}

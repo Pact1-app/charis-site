@@ -1,0 +1,72 @@
+{
+  "seo_title": "We Buy Houses in Dayton, OH for Cash | Sell As-Is | Charis",
+  "seo_description": "Sell your Dayton-area house as-is for cash. No repairs, commissions or showings. Charis buys homes in any condition across Montgomery and Greene Counties.",
+  "hero_kicker": "We buy houses in Dayton",
+  "hero_title": "Sell your house as-is, on your timeline",
+  "hero_text": "A fair cash offer for houses in any condition across Montgomery and Greene Counties. No repairs, no commissions, no showings.",
+  "hero_image": "/img/porch.webp",
+  "hero_image_alt": "Craftsman porch of a Dayton-area home",
+  "faqs": [
+    {
+      "question": "Do you buy houses in any condition?",
+      "answer": "Yes. Outdated, damaged, vacant, occupied, full of belongings, or with code issues. You do not need to clean or repair anything."
+    },
+    {
+      "question": "Are there any fees or commissions?",
+      "answer": "No. We do not charge commissions or fees, and in most cases we pay the standard closing costs."
+    },
+    {
+      "question": "How fast can you close?",
+      "answer": "As quickly as the title company can clear title, often within a few weeks. We can also close later if you need time to move."
+    },
+    {
+      "question": "How do you calculate your offer?",
+      "answer": "We start with what the home would sell for after renovation, subtract the real repair cost from our contractor-grade estimate, and subtract the costs of buying, holding, and reselling. We show you the numbers."
+    },
+    {
+      "question": "Is there any obligation?",
+      "answer": "None. If our offer does not work for you, you are free to walk away. We will even tell you if listing with an agent would likely net you more."
+    },
+    {
+      "question": "Can you buy a house in probate or with tenants?",
+      "answer": "Yes. We work with executors and probate timelines, and we can buy homes with tenants in place."
+    },
+    {
+      "question": "What areas do you buy in?",
+      "answer": "Dayton and all of Montgomery and Greene Counties, including Kettering, Centerville, Beavercreek, Fairborn, Xenia, Huber Heights, Miamisburg, and Trotwood."
+    }
+  ],
+  "intro": "Most cash buyers guess at repair costs and pad their numbers to protect themselves. Our team runs an active general contracting business, so we price your repairs from real line-item costs. That makes our offers clearer and more dependable.",
+  "situations": [
+    "Inherited property",
+    "Probate",
+    "Tired landlord",
+    "Problem tenants",
+    "Behind on payments",
+    "Divorce",
+    "Relocation",
+    "Fire or water damage",
+    "Code violations",
+    "Major repairs",
+    "Vacant house",
+    "Downsizing"
+  ],
+  "steps": [
+    {
+      "title": "Request an offer",
+      "text": "Share the address and a few details online."
+    },
+    {
+      "title": "Walkthrough",
+      "text": "A short visit, or photos and a video call if you are out of town."
+    },
+    {
+      "title": "Written offer",
+      "text": "A clear number with the repair estimate behind it."
+    },
+    {
+      "title": "Closing",
+      "text": "A licensed local title company closes and pays you."
+    }
+  ]
+}

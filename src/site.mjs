@@ -1,17 +1,12 @@
 // Shared site data and layout for Charis Property Solutions
+import { SETTINGS } from "./content.mjs";
 export const SITE = {
-  name: "Charis Property Solutions",
-  legal: "Charis Property Solutions LLC",
+  ...SETTINGS,
   url: (process.env.SITE_URL || "https://pact1-app.github.io/charis-site").replace(/\/$/, ""),
-  phone: "(937) 479-4016",
-  phoneHref: "+19374794016",
-  email: "charisholdingsllc@gmail.com",
-  street: "7077 Corporate Way",
-  city: "Centerville",
-  region: "OH",
-  zip: "45459",
-  areas: ["Dayton", "Centerville", "Kettering", "Beavercreek", "Fairborn", "Xenia", "Huber Heights", "Miamisburg", "Oakwood", "Riverside", "Trotwood", "Bellbrook"],
-  counties: ["Montgomery County", "Greene County"],
+  phone: String(SETTINGS.phone || "").trim(),
+  phoneHref: String(SETTINGS.phone || "").replace(/[^\d+]/g, "").replace(/^(\d{10})$/, "+1$1"),
+  areas: SETTINGS.areas || [],
+  counties: SETTINGS.counties || [],
 };
 
 export const NAV = [
@@ -26,7 +21,12 @@ export const NAV = [
 
 export const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
+import fs from "node:fs";
 export function img(name, alt, { cls = "", eager = false, sizes = "(max-width: 760px) 100vw, 50vw", w = 1600, h = 1067 } = {}) {
+  name = String(name || "hero-home");
+  const m = name.match(/^\/img\/([\w-]+)\.webp$/);
+  if (m && fs.existsSync(`public/img/${m[1]}-sm.webp`)) name = m[1];
+  else if (name.startsWith("/") || /^https?:/.test(name)) return `<img class="${cls}" src="${esc(name)}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" style="object-fit:cover">`;
   return `<img class="${cls}" src="/img/${name}.webp" srcset="/img/${name}-sm.webp 720w, /img/${name}.webp ${w}w" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 }
 
@@ -41,6 +41,7 @@ export const ORG_LD = {
   logo: SITE.url + "/brand/logo-stack.png",
   image: SITE.url + "/img/hero-home.webp",
   email: SITE.email,
+  ...(SITE.phone ? { telephone: SITE.phoneHref } : {}),
   address: { "@type": "PostalAddress", streetAddress: SITE.street, addressLocality: SITE.city, addressRegion: SITE.region, postalCode: SITE.zip, addressCountry: "US" },
   areaServed: [...SITE.areas.map((c) => ({ "@type": "City", name: c + ", OH" })), ...SITE.counties.map((c) => ({ "@type": "AdministrativeArea", name: c + ", Ohio" }))],
   knowsAbout: ["Midterm rentals", "Furnished rentals", "Cash home buying", "Home renovation", "Multifamily real estate", "Real estate investing"],
@@ -87,8 +88,8 @@ ${lds}
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="topbar"><div class="wrap topbar-in">
-  <span>Serving Montgomery &amp; Greene Counties, Ohio</span>
-  <span class="topbar-links"><a href="mailto:${SITE.email}">${ICON.mail}<span class="hide-sm">${SITE.email}</span></a></span>
+  <span>${esc(SITE.topbar || "")}</span>
+  <span class="topbar-links">${SITE.phone ? `<a href="tel:${SITE.phoneHref}">${ICON.phone}${esc(SITE.phone)}</a>` : ""}<a href="mailto:${SITE.email}">${ICON.mail}<span class="hide-sm">${SITE.email}</span></a></span>
 </div></div>
 <header class="header" data-header>
   <div class="wrap header-in">
@@ -104,7 +105,7 @@ ${body}
   <div class="wrap footer-grid">
     <div>
       <img class="footer-logo" src="/brand/logo-h-light.png" alt="${SITE.name}" width="450" height="160" loading="lazy">
-      <p class="footer-note">Furnished midterm rentals, direct home buying, renovation, and long-term multifamily ownership across the Dayton region.</p>
+      <p class="footer-note">${esc(SITE.footer_note || "")}</p>
     </div>
     <div>
       <h2 class="footer-h">Services</h2>
@@ -123,6 +124,7 @@ ${body}
     <div>
       <h2 class="footer-h">Office</h2>
       <p class="footer-contact">${ICON.pin}<span>${SITE.street}<br>${SITE.city}, ${SITE.region} ${SITE.zip}</span></p>
+      ${SITE.phone ? `<p class="footer-contact">${ICON.phone}<a href="tel:${SITE.phoneHref}">${esc(SITE.phone)}</a></p>` : ""}
       <p class="footer-contact">${ICON.mail}<a href="mailto:${SITE.email}">${SITE.email}</a></p>
     </div>
   </div>
@@ -132,7 +134,7 @@ ${body}
     <p><img class="eho" src="/assets/eho.svg" alt="" width="20" height="20"> We support the Fair Housing Act and do business without regard to race, color, religion, sex, disability, familial status, or national origin. <a href="/privacy.html">Privacy</a></p>
   </div>
 </footer>
-<a class="mobile-cta" href="/contact.html">${ICON.mail} Send us a message</a>
+${SITE.phone ? `<a class="mobile-cta" href="tel:${SITE.phoneHref}">${ICON.phone} Call ${esc(SITE.phone)}</a>` : `<a class="mobile-cta" href="/contact.html">${ICON.mail} Send us a message</a>`}
 <script src="/assets/site.js" defer></script>
 </body>
 </html>`;
@@ -143,9 +145,9 @@ export function hero({ kicker, h1, lede, image, alt, ctas = [], small = false })
   ${img(image, alt, { cls: "phero-img", eager: true, sizes: "100vw" })}
   <div class="phero-shade"></div>
   <div class="wrap phero-in">
-    ${kicker ? `<p class="kicker kicker-light">${kicker}</p>` : ""}
-    <h1>${h1}</h1>
-    ${lede ? `<p class="lede">${lede}</p>` : ""}
+    ${kicker ? `<p class="kicker kicker-light">${esc(kicker)}</p>` : ""}
+    <h1>${esc(h1)}</h1>
+    ${lede ? `<p class="lede">${esc(lede)}</p>` : ""}
     ${ctas.length ? `<div class="cta-row">${ctas.map(([t, h, cls = "btn"]) => `<a class="${cls}" href="${h}">${t}</a>`).join("")}</div>` : ""}
   </div>
 </section>`;

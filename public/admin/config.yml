@@ -1,0 +1,481 @@
+backend:
+  name: github
+  repo: Pact1-app/charis-site
+  branch: main
+  auth_methods:
+  - token
+  commit_messages:
+    create: Create {{collection}} "{{slug}}"
+    update: Update {{collection}} "{{slug}}"
+    delete: Delete {{collection}} "{{slug}}"
+    uploadMedia: Upload "{{path}}"
+    deleteMedia: Delete "{{path}}"
+site_url: https://charisrentals.com
+display_url: https://charisrentals.com
+logo_url: /favicon.png
+media_folder: public/uploads
+public_folder: /uploads
+collections:
+- name: blog
+  label: Blog posts
+  label_singular: Blog post
+  folder: content/blog
+  extension: json
+  format: json
+  create: true
+  delete: true
+  slug: '{{slug}}'
+  summary: '{{title}} ({{date}})'
+  sortable_fields:
+  - date
+  - title
+  fields:
+  - name: title
+    label: Title
+    widget: string
+  - name: description
+    label: Summary (also shown on Google)
+    widget: text
+  - name: category
+    label: Category
+    widget: select
+    options:
+    - Selling
+    - Midterm Rentals
+    - Investing
+  - name: date
+    label: Publish date
+    widget: datetime
+    date_format: YYYY-MM-DD
+    time_format: false
+    format: YYYY-MM-DD
+  - name: image
+    label: Cover image
+    widget: image
+  - name: alt
+    label: Cover image description
+    widget: string
+    required: false
+  - name: minutes
+    label: Minutes to read
+    widget: number
+    required: false
+    value_type: int
+  - name: draft
+    label: Hide this post (draft)
+    widget: boolean
+    default: false
+    required: false
+  - name: body
+    label: Article
+    widget: markdown
+- name: gallery
+  label: Project gallery
+  files:
+  - name: gallery
+    label: Project photos
+    file: content/gallery.json
+    fields:
+    - name: items
+      label: Photos
+      widget: list
+      summary: '{{fields.title}} ({{fields.category}})'
+      fields:
+      - name: image
+        label: Photo
+        widget: image
+      - name: title
+        label: Title
+        widget: string
+      - name: caption
+        label: Caption
+        widget: string
+        required: false
+      - name: category
+        label: Category
+        widget: select
+        options:
+        - Renovation
+        - Midterm Rental
+        - Multifamily
+    - name: note
+      label: Note under the gallery
+      widget: text
+      required: false
+- name: videos
+  label: Videos
+  files:
+  - name: videos
+    label: Videos
+    file: content/videos.json
+    fields:
+    - name: items
+      label: Videos
+      widget: list
+      summary: '{{fields.title}}'
+      fields:
+      - name: title
+        label: Title
+        widget: string
+      - name: description
+        label: Description
+        widget: text
+        required: false
+      - name: youtube
+        label: YouTube link (optional, used instead of an uploaded file)
+        widget: string
+        required: false
+      - name: video
+        label: Video file (MP4, keep under 25 MB)
+        widget: file
+        required: false
+      - name: poster
+        label: Cover image
+        widget: image
+        required: false
+      - name: duration
+        label: Length (m:ss)
+        widget: string
+        required: false
+- name: pages
+  label: Pages
+  files:
+  - name: home
+    label: Home page
+    file: content/pages/home.json
+    fields:
+    - &id001
+      name: seo_title
+      label: Google title (shown in search results)
+      widget: string
+      hint: About 50 to 65 characters
+    - &id002
+      name: seo_description
+      label: Google description
+      widget: text
+      hint: About 140 to 160 characters
+    - name: hero_kicker
+      label: Small label above headline
+      widget: string
+      required: false
+    - name: hero_title
+      label: Headline
+      widget: string
+    - name: hero_accent
+      label: Headline second line (script style)
+      widget: string
+      required: false
+    - name: hero_text
+      label: Intro text
+      widget: text
+    - name: about_heading
+      label: '"Who we are" heading'
+      widget: string
+    - name: about_text
+      label: '"Who we are" text'
+      widget: markdown
+    - name: services
+      label: Services
+      widget: list
+      summary: '{{fields.title}}'
+      fields:
+      - name: title
+        label: Title
+        widget: string
+      - name: text
+        label: Text
+        widget: text
+      - name: link
+        label: Link (page address)
+        widget: string
+        hint: 'Example: /sell-your-house.html'
+      - name: image
+        label: Image
+        widget: image
+      - name: image_alt
+        label: Image description
+        widget: string
+        required: false
+    - name: steps
+      label: Selling steps
+      widget: list
+      fields:
+      - name: title
+        label: Title
+        widget: string
+      - name: text
+        label: Text
+        widget: text
+    - name: banner_text
+      label: Photo banner caption
+      widget: string
+    - name: standards
+      label: '"Why choose Charis" items'
+      widget: list
+      fields:
+      - name: title
+        label: Title
+        widget: string
+      - name: text
+        label: Text
+        widget: text
+  - name: midterm
+    label: Midterm rentals page
+    file: content/pages/midterm.json
+    fields:
+    - *id001
+    - *id002
+    - &id003
+      name: hero_kicker
+      label: Small label above headline
+      widget: string
+      required: false
+    - &id004
+      name: hero_title
+      label: Headline
+      widget: string
+    - &id005
+      name: hero_text
+      label: Intro text
+      widget: text
+      required: false
+    - &id006
+      name: hero_image
+      label: Top image
+      widget: image
+      required: false
+    - &id007
+      name: hero_image_alt
+      label: Top image description (for Google and screen readers)
+      widget: string
+      required: false
+    - name: amenities
+      label: Amenities
+      widget: list
+      fields:
+      - name: title
+        label: Title
+        widget: string
+      - name: text
+        label: Text
+        widget: text
+    - name: who_text
+      label: '"Close to where you work" text'
+      widget: text
+    - name: who_we_host
+      label: Who we host
+      widget: list
+      hint: Use **double stars** for bold text
+    - &id008
+      name: faqs
+      label: FAQs
+      widget: list
+      summary: '{{fields.question}}'
+      fields:
+      - name: question
+        label: Question
+        widget: string
+      - name: answer
+        label: Answer
+        widget: text
+  - name: sell
+    label: Sell your house page
+    file: content/pages/sell.json
+    fields:
+    - *id001
+    - *id002
+    - *id003
+    - *id004
+    - *id005
+    - *id006
+    - *id007
+    - name: intro
+      label: '"Why sell to Charis" text'
+      widget: text
+    - name: situations
+      label: Situations we help with
+      widget: list
+    - name: steps
+      label: How it works steps
+      widget: list
+      fields:
+      - name: title
+        label: Title
+        widget: string
+      - name: text
+        label: Text
+        widget: text
+    - *id008
+  - name: investors
+    label: Investors page
+    file: content/pages/investors.json
+    fields:
+    - *id001
+    - *id002
+    - *id003
+    - *id004
+    - *id005
+    - *id006
+    - *id007
+    - name: ways
+      label: Ways to work with us
+      widget: list
+      fields:
+      - name: title
+        label: Title
+        widget: string
+      - name: text
+        label: Text
+        widget: text
+    - name: buy_box
+      label: Buy box
+      widget: list
+      summary: '{{fields.label}}'
+      fields:
+      - name: label
+        label: Label
+        widget: string
+      - name: value
+        label: Value
+        widget: string
+  - name: projects
+    label: Projects page (top of page)
+    file: content/pages/projects.json
+    fields:
+    - *id001
+    - *id002
+    - *id003
+    - *id004
+    - *id005
+    - *id006
+    - *id007
+  - name: videos
+    label: Videos page (top of page)
+    file: content/pages/videos.json
+    fields:
+    - *id001
+    - *id002
+    - *id003
+    - *id004
+    - *id005
+    - *id006
+    - *id007
+  - name: blog
+    label: Blog page (top of page)
+    file: content/pages/blog.json
+    fields:
+    - *id001
+    - *id002
+    - name: heading
+      label: Heading
+      widget: string
+    - name: intro
+      label: Intro text
+      widget: text
+  - name: about
+    label: About page
+    file: content/pages/about.json
+    fields:
+    - *id001
+    - *id002
+    - *id003
+    - *id004
+    - *id005
+    - *id006
+    - *id007
+    - name: story
+      label: Our story
+      widget: markdown
+    - name: values
+      label: Values
+      widget: list
+      fields:
+      - name: title
+        label: Title
+        widget: string
+      - name: text
+        label: Text
+        widget: text
+  - name: contact
+    label: Contact page
+    file: content/pages/contact.json
+    fields:
+    - *id001
+    - *id002
+    - name: intro
+      label: Intro text
+      widget: text
+- name: settings
+  label: Business info
+  files:
+  - name: settings
+    label: Business info
+    file: content/settings.json
+    fields:
+    - name: name
+      label: Business name
+      widget: string
+    - name: legal
+      label: Legal name
+      widget: string
+    - name: email
+      label: Email shown on site
+      widget: string
+    - name: phone
+      label: Phone number (leave blank to hide it everywhere)
+      widget: string
+      required: false
+    - name: street
+      label: Street
+      widget: string
+    - name: city
+      label: City
+      widget: string
+    - name: region
+      label: State
+      widget: string
+    - name: zip
+      label: ZIP
+      widget: string
+    - name: topbar
+      label: Top bar text
+      widget: string
+    - name: footer_note
+      label: Footer description
+      widget: text
+    - name: areas
+      label: Cities served
+      widget: list
+    - name: counties
+      label: Counties served
+      widget: list
+    - name: form_email
+      label: Email that receives form leads
+      widget: string
+      required: false
+  - name: team
+    label: Team
+    file: content/team.json
+    fields:
+    - name: members
+      label: Team members
+      widget: list
+      summary: '{{fields.name}}'
+      fields:
+      - name: name
+        label: Name
+        widget: string
+      - name: role
+        label: Role
+        widget: string
+      - name: bio
+        label: Bio
+        widget: text
+      - name: photo
+        label: Photo
+        widget: image
+        required: false
+      - name: email
+        label: Email
+        widget: string
+        required: false

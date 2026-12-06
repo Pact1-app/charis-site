@@ -1,0 +1,45 @@
+{
+  "seo_title": "Dayton Multifamily Investing, Private Lending & Off-Market Deals | Charis",
+  "seo_description": "Charis buys and holds 2 to 20 unit multifamily in Dayton and partners with private lenders and wholesalers. Sell your building or explore opportunities.",
+  "hero_kicker": "Multifamily & investors",
+  "hero_title": "Long-term owners of Dayton-area multifamily",
+  "hero_text": "We buy, renovate, and hold 2 to 20 unit properties, and we work with private lenders and partners on select projects.",
+  "hero_image": "/img/multifamily.webp",
+  "hero_image_alt": "Brick fourplex owned and managed long term",
+  "ways": [
+    {
+      "title": "Sell us your building",
+      "text": "Duplexes through 20-unit buildings in Montgomery and Greene Counties, in any condition and at any occupancy. Simple process, confidential conversations, and flexible closing terms."
+    },
+    {
+      "title": "Private lending",
+      "text": "Lend on specific renovation projects secured by real estate. Each opportunity is presented with a full scope, budget, and timeline through formal loan documents."
+    },
+    {
+      "title": "Partners and wholesalers",
+      "text": "Bring us off-market houses and small multifamily deals. We respond quickly, close reliably, and value repeat relationships."
+    }
+  ],
+  "buy_box": [
+    {
+      "label": "Markets",
+      "value": "Montgomery and Greene Counties, Ohio"
+    },
+    {
+      "label": "Property types",
+      "value": "Single-family, 2 to 4 units, and 5 to 20 unit buildings"
+    },
+    {
+      "label": "Condition",
+      "value": "Turnkey to full gut renovation"
+    },
+    {
+      "label": "Occupancy",
+      "value": "Vacant, partially occupied, or stabilized"
+    },
+    {
+      "label": "Close",
+      "value": "Cash or creative terms; flexible timelines"
+    }
+  ]
+}

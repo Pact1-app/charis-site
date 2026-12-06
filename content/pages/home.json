@@ -1,0 +1,77 @@
+{
+  "seo_title": "Charis Property Solutions | Dayton Midterm Rentals, Cash Home Buyers & Multifamily",
+  "seo_description": "Charis Property Solutions buys houses for cash, offers furnished 30+ day midterm rentals, and invests in multifamily across Dayton, Montgomery and Greene Counties, Ohio.",
+  "hero_kicker": "Dayton · Montgomery & Greene Counties",
+  "hero_title": "Homes made ready.",
+  "hero_accent": "Deals made simple.",
+  "hero_text": "Charis Property Solutions provides furnished midterm rentals, buys houses directly from owners, renovates with general-contractor precision, and owns multifamily housing across the Dayton region.",
+  "about_heading": "A local company with a contractor's eye for property.",
+  "about_text": "Charis is owned and operated in the Dayton area. Our leadership runs a working general contracting business, so we price repairs from real line-item costs, manage our own renovations, and maintain our homes to a standard we would live in ourselves.\n\nThat background shapes everything we do: fair, explainable offers for sellers, well-built furnished homes for guests, and disciplined underwriting for partners.",
+  "services": [
+    {
+      "title": "Furnished midterm rentals",
+      "text": "Move-in-ready homes for 30+ day stays. Built for travel nurses, Wright-Patt personnel, relocations, and insurance housing.",
+      "link": "/midterm-rentals.html",
+      "image": "/img/mtr-bedroom.webp",
+      "image_alt": "Furnished bedroom with a work desk by the window"
+    },
+    {
+      "title": "Sell your house for cash",
+      "text": "Any condition, any situation. No repairs, no commissions, no showings, and a closing date you choose.",
+      "link": "/sell-your-house.html",
+      "image": "/img/exterior-flip.webp",
+      "image_alt": "Renovated ranch home with new siding and roof"
+    },
+    {
+      "title": "Renovation and resale",
+      "text": "We buy tired houses and bring them back with contractor-grade work, adding quality homes to Dayton neighborhoods.",
+      "link": "/projects.html",
+      "image": "/img/kitchen.webp",
+      "image_alt": "Renovated white shaker kitchen with island"
+    },
+    {
+      "title": "Multifamily and investors",
+      "text": "We buy and hold 2 to 20 unit buildings and work with private lenders and partners on select projects.",
+      "link": "/investors.html",
+      "image": "/img/multifamily.webp",
+      "image_alt": "Brick fourplex apartment building"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Tell us about the property",
+      "text": "Fill out the short form or call. It takes about two minutes."
+    },
+    {
+      "title": "Quick walkthrough",
+      "text": "We visit at a time that works for you, or review photos if you are out of town."
+    },
+    {
+      "title": "Clear written offer",
+      "text": "We show you the repair estimate and the math behind the number. No pressure."
+    },
+    {
+      "title": "Close on your date",
+      "text": "A licensed local title company handles closing. You get paid at the table."
+    }
+  ],
+  "banner_text": "Rooted in the Miami Valley. Investing in its neighborhoods for the long term.",
+  "standards": [
+    {
+      "title": "Contractor-grade estimates",
+      "text": "Repair costs come from real construction pricing, so offers are accurate and do not get cut at the last minute."
+    },
+    {
+      "title": "Local and accountable",
+      "text": "Our office is in Centerville. You talk to the people who make decisions and maintain the homes."
+    },
+    {
+      "title": "Transparent paperwork",
+      "text": "Plain-language contracts, licensed title companies, and written leases for every stay."
+    },
+    {
+      "title": "Fair housing, always",
+      "text": "We apply the same criteria to every applicant and every seller, without exception."
+    }
+  ]
+}

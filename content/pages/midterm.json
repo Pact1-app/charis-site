@@ -1,0 +1,81 @@
+{
+  "seo_title": "Furnished Midterm Rentals in Dayton, OH | 30+ Day Stays | Charis",
+  "seo_description": "Furnished 30+ day rentals in Dayton, Kettering, Beavercreek and Centerville for travel nurses, Wright-Patterson personnel, relocations and insurance housing.",
+  "hero_kicker": "Furnished midterm rentals",
+  "hero_title": "Furnished 30+ day homes in the Dayton area",
+  "hero_text": "Move-in-ready homes for travel nurses, military and defense professionals, relocating families, and insurance housing. Utilities, Wi-Fi, and a real workspace included.",
+  "hero_image": "/img/mtr-living.webp",
+  "hero_image_alt": "Furnished living room in a Charis midterm rental",
+  "faqs": [
+    {
+      "question": "What is a midterm rental?",
+      "answer": "A furnished home rented for about one to six months, usually 30 nights or more. It is longer than a hotel stay and shorter than a standard 12-month lease."
+    },
+    {
+      "question": "What is the minimum stay?",
+      "answer": "Our standard minimum is 30 nights. Ask us about shorter gaps between assignments; we will help if the calendar allows."
+    },
+    {
+      "question": "Are utilities included?",
+      "answer": "Yes. Electric, gas, water, trash, and Wi-Fi are included in one monthly price unless a listing says otherwise."
+    },
+    {
+      "question": "Can my employer or insurance company pay?",
+      "answer": "Yes. We can invoice agencies, employers, and insurance carriers directly for housing."
+    },
+    {
+      "question": "Do you allow pets?",
+      "answer": "Some homes are pet friendly. Tell us about your pet in the request form and we will match you with a home that fits."
+    },
+    {
+      "question": "Do I sign a lease?",
+      "answer": "Yes. Every stay uses a written lease with clear terms, deposit, and move-out expectations."
+    },
+    {
+      "question": "Can I extend my stay?",
+      "answer": "Usually. If your contract is extended, let us know as early as possible and we will hold the home when we can."
+    }
+  ],
+  "amenities": [
+    {
+      "title": "Fully equipped kitchen",
+      "text": "Cookware, dishes, coffee maker, and basics so you can cook from day one."
+    },
+    {
+      "title": "Hotel-quality beds",
+      "text": "Fresh linens, towels, and blackout curtains for night-shift sleep."
+    },
+    {
+      "title": "Fast Wi-Fi and a desk",
+      "text": "A real workspace for charting, remote work, or classes."
+    },
+    {
+      "title": "Utilities included",
+      "text": "One predictable monthly price covers electric, gas, water, trash, and internet."
+    },
+    {
+      "title": "Laundry",
+      "text": "In-unit or on-site washer and dryer."
+    },
+    {
+      "title": "Self check-in",
+      "text": "Keyless entry for late-night arrivals after a long drive."
+    },
+    {
+      "title": "Parking",
+      "text": "Off-street or easy street parking at every home."
+    },
+    {
+      "title": "Local support",
+      "text": "A Dayton-based team that answers the phone and fixes things fast."
+    }
+  ],
+  "who_text": "Our homes are chosen for short commutes to the region's major hospital campuses, Wright-Patterson Air Force Base, universities, and employers across Montgomery and Greene Counties.",
+  "who_we_host": [
+    "**Travel nurses and healthcare staff** on 8 to 26 week contracts",
+    "**Military and defense contractors** on temporary duty or PCS transitions near Wright-Patt",
+    "**Corporate relocations** who need a base while house hunting",
+    "**Insurance and displaced families** during repairs after a fire, flood, or storm",
+    "**Families between homes** waiting on a closing or a build"
+  ]
+}

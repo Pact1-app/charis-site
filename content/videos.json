@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "video": "/video/hero.mp4",
+      "poster": "/video/hero-poster.jpg",
+      "title": "Charis Property Solutions: Homes made ready",
+      "description": "A look at the kind of homes we restore and care for across the Miami Valley.",
+      "duration": "0:08",
+      "youtube": ""
+    },
+    {
+      "video": "/video/mtr-tour.mp4",
+      "poster": "/video/mtr-tour-poster.jpg",
+      "title": "Furnished midterm rental tour",
+      "description": "Walk through the living room, bedroom, workspace, kitchen, and bath of a move-in-ready home.",
+      "duration": "0:26",
+      "youtube": ""
+    },
+    {
+      "video": "/video/renovation-reel.mp4",
+      "poster": "/video/renovation-reel-poster.jpg",
+      "title": "From rough-in to finished",
+      "description": "How a Charis renovation comes together, from framing to final finishes.",
+      "duration": "0:22",
+      "youtube": ""
+    }
+  ]
+}
