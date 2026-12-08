@@ -94,7 +94,7 @@ ${lds}
 <header class="header" data-header>
   <div class="wrap header-in">
     <a class="logo" href="/" aria-label="${SITE.name} home"><img src="/brand/logo-h.png" alt="${SITE.name}" width="450" height="160"></a>
-    <nav class="nav" aria-label="Main" data-nav>${nav}<a class="btn btn-sm nav-cta" href="/sell-your-house.html#offer">Get a cash offer</a></nav>
+    <nav class="nav" aria-label="Main" data-nav>${nav}<a class="nav-login" href="/members/" rel="nofollow"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Member login</a><a class="btn btn-sm nav-cta" href="/sell-your-house.html#offer">Get a cash offer</a></nav>
     <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" data-menu>${ICON.menu}</button>
   </div>
 </header>
