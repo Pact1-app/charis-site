@@ -119,6 +119,7 @@ ${body}
       <a href="/blog/">Blog</a>
       <a href="/videos.html">Videos</a>
       <a href="/about.html">About Charis</a>
+      <a href="/members/" rel="nofollow">Member login</a>
       <a href="/contact.html">Contact</a>
     </div>
     <div>
